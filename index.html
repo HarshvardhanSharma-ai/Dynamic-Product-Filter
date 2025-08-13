@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dynamic Product Filter with Dropdown using JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  border: 1px solid #285e09;
+  padding: 15px;
+  max-width: 400px;
+}
+
+.product {
+  border: 1px solid #a41313;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 4px;
+}
+  </style>
+  <div class="container">
+    <h2>Product List</h2>
+    <label for="category">Filter by Category:</label>
+    <select id="category">
+      <option value="all">All</option>
+      <option value="clothing">Clothing</option>
+      <option value="electronics">Electronics</option>
+      <option value="books">Books</option>
+    </select>
+
+    <div id="product-list">
+      <div class="product" data-category="clothing">T-Shirt</div>
+      <div class="product" data-category="clothing">Trouser</div>
+      <div class="product" data-category="electronics">Headphones</div>
+      <div class="product" data-category="electronics">Earbuds</div>
+      <div class="product" data-category="books">Novel</div>
+      <div class="product" data-category="books">Cookbook</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script> document.getElementById("category").addEventListener("change", function() {
+    let selectedCategory = this.value;
+    let products = document.querySelectorAll(".product");
+  
+    products.forEach(function(product) {
+      let category = product.getAttribute("data-category");
+      if (selectedCategory === "all" || category === selectedCategory) {
+        product.style.display = "block";
+      } else {
+        product.style.display = "none";
+      }
+    });
+  });
+  </script>
+</body>
+</html>
